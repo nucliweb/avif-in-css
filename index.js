@@ -11,6 +11,9 @@ module.exports = (opts = {}) => {
   function addClass(selector, className) {
     className = modules ? `:global(.${className})` : `.${className}`
 
+    const body = /^((?:html(?:[.#][\w-]+)*\s+)?body)(?![\w-])/i
+    if (body.test(selector)) return selector.replace(body, '$1' + className)
+
     return selector.includes('html')
       ? selector.replace(/html[^ ]*/, `$& body${className}`)
       : `body${className} ` + selector
